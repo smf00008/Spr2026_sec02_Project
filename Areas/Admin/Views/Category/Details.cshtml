@@ -1,0 +1,31 @@
+﻿@model Category
+
+<h1>Category Details</h1>
+
+<hr />
+
+<div>
+    <dl class="row">
+        <dt class="col-md-4">
+            @Html.DisplayNameFor(Category => Category.Name)
+        </dt>
+        <dd class="col-md-8">
+            @Html.DisplayFor(Category => Category.Name)
+        </dd>
+
+        <dt class="col-md-4">
+            @Html.DisplayNameFor(Category => Category.Description)
+        </dt>
+        <dd class="col-md-8">
+            @Html.DisplayFor(Category => Category.Description)
+        </dd>
+
+
+    </dl>
+</div>
+
+<div class="col-md-12 text-end">
+
+    <a asp-controller="Category" asp-action="Index" class="btn btn-primary">Back to Categories</a>
+
+</div>

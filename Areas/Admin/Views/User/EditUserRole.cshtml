@@ -1,0 +1,36 @@
+﻿@model Microsoft.AspNetCore.Identity.IdentityUserRole<string>
+
+    <h1> Edit User Role </h1>
+
+    <div class="border col-md-10">
+
+
+        <form asp-action="EditUserRole">
+
+            <input asp-for="UserId" hidden />
+
+            <div class="form-group m-4">
+                <label class="control-label">User Email</label>
+                <input value="@ViewBag.UserInfo.Email" class="form-control"/>
+
+            </div>
+
+            <div class="form-group m-4">
+                <label class="control-label">Role</label>
+                <select asp-for="RoleId" class="form-contrl" asp-items="@ViewBag.ListOfRoles" asp-item-selected="Id">
+
+                    <option disabled selected>Select a Role</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group m-4">
+
+                <input type="submit" value="Save Changes" class="form-control btn btn-primary"/>
+
+            </div>
+
+        </form>
+
+    </div>

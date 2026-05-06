@@ -1,0 +1,50 @@
+﻿@model List<Book>
+
+<h1>Book List</h1>
+
+<table class="table table-bordered table-striped">
+    <thead>
+
+        <tr>
+            <th>Book Title</th>
+            <th>Author</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>CategoryID</th>
+            <th></th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+        @foreach (var eachBook in Model)
+        {
+            <tr>
+                <td>@eachBook.BookTitle</td>
+                <td>@eachBook.Author</td>
+                <td>@eachBook.Description</td>
+                <td>@eachBook.Price</td>
+                <td>@eachBook.CategoryID</td>
+                <td>
+                    <a asp-controller="Book" asp-action="Edit" asp-route-id="@eachBook.BookId">Edit</a> |
+                    <a asp-controller="Book" asp-action="Details" asp-route-id="@eachBook.BookId">Details</a> |
+                    <a asp-controller="Book" asp-action="Delete" asp-route-id="@eachBook.BookId">Delete</a>
+                </td>
+
+            </tr>
+        }
+
+
+
+    </tbody>
+
+
+
+</table>
+
+<div class="col-md-12 text-end">
+
+    <a asp-controller="Book" asp-action="Create" class="btn btn-primary">Create a New Book</a>
+
+</div>

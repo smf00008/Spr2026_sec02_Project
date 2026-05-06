@@ -1,0 +1,77 @@
+﻿@model ShoppingCartVM
+
+<form method="post" asp-action="ReviewOrder">
+    @Html.AntiForgeryToken()
+    <div class="card text-center rounded shadow">
+        <div class="row m-3 px-4">
+            <div class="col-12 bg-primary rounded py-2 my-3">
+                <p class="card-title text-start text-white">Shopping Cart</p>
+            </div>
+            <div class="col-6">
+                <div class="text-start fw-bold">
+                    Shipping Information:
+                </div>
+                <div class="form-floating mb-1">
+                    <input asp-for="Order.CustomerName" class="form-control" aria-required="true"
+                           placeholder="Customer Name" />
+                    <label asp-for="Order.CustomerName">Full Name</label>
+                    <span asp-validation-for="Order.CustomerName" class="text-danger"></span>
+                </div>
+                <div class="form-floating mb-1">
+                    <input asp-for="Order.StreetAddress" class="form-control" aria-required="true"
+                           placeholder="street address" />
+                    <label asp-for="Order.StreetAddress">Street Address</label>
+                    <span asp-validation-for="Order.StreetAddress" class="text-danger"></span>
+                </div>
+                <div class="form-floating mb-1">
+                    <input asp-for="Order.City" class="form-control" aria-required="true" placeholder="City" />
+                    <label asp-for="Order.City">City</label>
+                    <span asp-validation-for="Order.City" class="text-danger"></span>
+                </div>
+                <div class="form-floating mb-1">
+                    <input asp-for="Order.PostalCode" class="form-control" aria-required="true" placeholder="Postal
+Code" />
+                    <label asp-for="Order.PostalCode">Postal Code</label>
+                    <span asp-validation-for="Order.PostalCode" class="text-danger"></span>
+                </div>
+                <div class="form-floating mb-1">
+                    <input asp-for="Order.State" class="form-control" aria-required="true" placeholder="State" />
+                    <label asp-for="Order.State">State</label>
+                    <span asp-validation-for="Order.State" class="text-danger"></span>
+                </div>
+                <div class="form-floating mb-1">
+                    <input asp-for="Order.Phone" class="form-control" aria-required="true" placeholder="Phone" />
+                    <label asp-for="Order.Phone">Phone</label>
+                    <span asp-validation-for="Order.Phone" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-6 border rounded">
+                <div class="text-start fw-bold">
+                    Order Details:
+                </div>
+                @foreach (var item in Model.CartItems)
+                {
+                    <div class="row ">
+                        <div class="col-6">
+                            <strong> @item.Book.BookTitle </strong>
+                        </div>
+                        <div class="col-3">
+                            @item.Book.Price.ToString("c") &nbsp; x &nbsp; @item.Quantity
+                        </div>
+                        <div class="col-3">
+                            Subtotal : @item.SubTotal.ToString("c")
+                        </div>
+                    </div>
+                }
+                <div class="card-footer bg-black text-white col-12 text-end">
+                    Order Total : @Model.Order.OrderTotal.ToString("c")
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="text-end">
+                    <button type="submit" class="btn btn-primary">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
